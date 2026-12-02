@@ -6,13 +6,25 @@ import { ArrowRight } from "lucide-react";
 interface ShinyButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   text: string;
   className?: string;
+  hideArrow?: boolean;
 }
 
-export function ShinyButton({ text, className, ...props }: ShinyButtonProps) {
+export function ShinyButton({
+  text,
+  className,
+  hideArrow = false,
+  ...props
+}: ShinyButtonProps) {
   return (
-    <button className={`shiny-cta focus:outline-none ${className || ""}`} type="button" {...props}>
-      <span>{text}</span>
-      <ArrowRight className="w-4 h-4" />
+    <button
+      className={`shiny-cta focus-visible:ring-2 focus-visible:ring-emerald-400/60 ${className || ""}`}
+      type="button"
+      {...props}
+    >
+      <span>
+        {text}
+        {!hideArrow && <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />}
+      </span>
     </button>
   );
 }

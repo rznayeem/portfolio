@@ -1,118 +1,163 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Code, MessageSquare, User } from "lucide-react";
+import { ArrowRight, Code, ShieldCheck, Puzzle } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
+import { Reveal } from "@/components/ui/Reveal";
+import { InteractivePortrait } from "@/components/ui/InteractivePortrait";
 
 export function About() {
   return (
     <section id="about" className="pt-24 pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="relative mb-16 text-center">
-          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-2 h-12 w-[35rem] rounded-full bg-gradient-to-r from-white/5 via-white/25 to-white/5 blur-2xl"></div>
-          <h2 className="relative text-4xl lg:text-5xl text-white font-geist tracking-tight font-light">About <span className="text-white/80 font-geist tracking-tight font-light">Me</span></h2>
-        </div>
-
-        <div className="relative lg:p-12 bg-black/40 border-white/10 border rounded-[2rem] p-8 backdrop-blur-xl shadow-2xl">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-b from-white/10 to-transparent"></div>
-
-          <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            <div className="relative space-y-6">
-              <div className="rounded-3xl group p-3 cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:bg-zinc-800/60 hover:shadow-xl bg-zinc-900/80 border-zinc-800 border shadow-2xl">
-                <div className="overflow-hidden rounded-2xl ring-1 ring-white/10 relative h-[25rem] lg:h-[30rem]">
-                  <Image 
-                    alt="Developer workspace" 
-                    className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105" 
-                    src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/b6453140-0e66-40b1-89b8-06321fdcdc09_1600w.jpg"
-                    fill
-                    unoptimized
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="rounded-2xl bg-white/5 border border-white/10 p-3 shadow-lg hover:bg-white/10 transition-all duration-300 group cursor-pointer">
-                  <div className="overflow-hidden rounded-xl ring-1 ring-white/10 relative h-28 lg:h-36">
-                    <Image 
-                      alt="Code and UI" 
-                      className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105" 
-                      src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/dfbdff07-910b-401f-9b3c-472e23555ca7_800w.jpg"
-                      fill
-                      unoptimized
-                    />
-                  </div>
-                </div>
-                <div className="rounded-2xl bg-white/5 border border-white/10 p-3 shadow-lg hover:bg-white/10 transition-all duration-300 group cursor-pointer">
-                  <div className="overflow-hidden rounded-xl ring-1 ring-white/10 relative h-28 lg:h-36">
-                    <Image 
-                      alt="Code tools" 
-                      className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105" 
-                      src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/72c8b3bf-292e-4424-b26d-4fcb776f58d6_800w.jpg"
-                      fill
-                      unoptimized
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative space-y-8">
-              <div className="space-y-4">
-                <h3 className="text-2xl lg:text-3xl text-white font-geist tracking-tight font-light">Who I am</h3>
-                <div className="w-16 h-0.5 bg-gradient-to-r from-white/60 to-transparent"></div>
-              </div>
-
-              <div className="space-y-8">
-                <div className="rounded-2xl bg-white/10 border border-white/10 p-6 lg:p-8 text-gray-300 text-base lg:text-lg leading-relaxed hover:bg-white/[0.12] transition-colors duration-300">
-                  <p className="font-geist mb-6">
-                    I&apos;m <span className="text-white font-medium">MD Zannatun Nayeem</span>, a full stack developer focused on building modern web applications with JavaScript and TypeScript. I love turning complex ideas into fast, reliable, and user‑friendly products.
-                  </p>
-                  <p className="font-geist mb-6">
-                    On the front‑end, I work mainly with <span className="text-white">Next.js, React, and Tailwind CSS</span> to create polished interfaces, animations, and smooth UX. On the back‑end, I design and implement RESTful APIs using <span className="text-white">Node.js, Express, and MongoDB</span>.
-                  </p>
-                  <p className="font-geist">
-                    Beyond building features, I care about architecture, code quality, and developer experience—using tools like Docker, Git, and Nginx to ship stable products and automation to keep everything maintainable.
-                  </p>
-                </div>
-
-                <ul className="space-y-4 text-gray-300">
-                  <li className="flex items-start gap-4 group">
-                    <span className="inline-flex items-center justify-center w-10 h-10 bg-[#ffffff]/20 border-[#ffffff]/30 border rounded-xl flex-shrink-0 group-hover:bg-[#ffffff]/25 transition-colors duration-300">
-                      <Code className="w-5 h-5" />
-                    </span>
-                    <div className="flex-1 pt-1">
-                      <span className="text-sm lg:text-base font-medium font-geist">End‑to‑end problem solver</span>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-4 group">
-                    <span className="inline-flex items-center justify-center w-10 h-10 bg-[#ffffff]/20 border-[#ffffff]/30 border rounded-xl flex-shrink-0 group-hover:bg-[#ffffff]/25 transition-colors duration-300">
-                      <MessageSquare className="w-5 h-5" />
-                    </span>
-                    <div className="flex-1 pt-1">
-                      <span className="text-sm lg:text-base font-medium font-geist">Clear communication &amp; technical documentation</span>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-4 group">
-                    <span className="inline-flex items-center justify-center w-10 h-10 bg-[#ffffff]/20 border-[#ffffff]/30 border rounded-xl flex-shrink-0 group-hover:bg-[#ffffff]/25 transition-colors duration-300">
-                      <User className="w-5 h-5" />
-                    </span>
-                    <div className="flex-1 pt-1">
-                      <span className="text-sm lg:text-base font-medium font-geist">Easy to work with, collaborative, and reliable</span>
-                    </div>
-                  </li>
-                </ul>
-
-                <div className="flex justify-start pt-4">
-                  <Link href="#contact" className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm lg:text-base font-medium text-white hover:bg-white/15 hover:scale-105 transition-all duration-300 font-geist shadow-lg">
-                    Let’s work together
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
+        <Reveal>
+          <div className="relative mb-16 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-2 h-12 w-[26rem] sm:w-[35rem] rounded-full bg-gradient-to-r from-white/5 via-white/25 to-white/5 blur-2xl"
+            />
+            <h2 className="relative text-4xl lg:text-5xl text-white font-geist tracking-tight font-light">
+              About <span className="text-white/80 font-geist tracking-tight font-light">Me</span>
+            </h2>
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-white/10"></div>
-        </div>
+        </Reveal>
+
+        <Reveal delayMs={80}>
+          <div className="relative lg:p-12 bg-black/40 border-white/10 border rounded-[2rem] p-8 backdrop-blur-xl shadow-2xl">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-b from-white/10 to-transparent"
+            />
+
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+              {/* Left: Original Showcase Frame upgraded with Real Portrait + Real Highlight Cards */}
+              <div className="relative space-y-6">
+                <div className="rounded-3xl group p-3 transition-all duration-500 hover:bg-zinc-800/60 hover:shadow-xl bg-zinc-900/80 border-zinc-800 border shadow-2xl">
+                  <div className="rounded-2xl ring-1 ring-white/10 relative h-[25rem] lg:h-[30rem]">
+                    <InteractivePortrait
+                      src={PROFILE.portraitSrc}
+                      alt={PROFILE.name}
+                      variant="card"
+                      className="h-[25rem] lg:h-[30rem] rounded-2xl"
+                    />
+                  </div>
+                </div>
+
+                {/* Replaces the 2 generic stock thumbnails with clean glass credential cards */}
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="rounded-2xl bg-white/5 border border-white/10 p-5 shadow-lg hover:bg-white/10 transition-all duration-300">
+                    <div className="text-xs text-emerald-400 uppercase tracking-wider font-geist">
+                      Current Role
+                    </div>
+                    <div className="mt-2 text-lg font-medium text-white font-geist">
+                      Olynex LLC
+                    </div>
+                    <div className="mt-1 text-xs text-gray-400 font-geist">
+                      Full-Stack Dev · Aug 2024 – Present
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white/5 border border-white/10 p-5 shadow-lg hover:bg-white/10 transition-all duration-300">
+                    <div className="text-xs text-emerald-400 uppercase tracking-wider font-geist">
+                      Base &amp; Availability
+                    </div>
+                    <div className="mt-2 text-lg font-medium text-white font-geist">
+                      Bogura, BD
+                    </div>
+                    <div className="mt-1 text-xs text-gray-400 font-geist">
+                      UTC+6 · Open to Global Remote
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Original "Who I am" Editorial Card */}
+              <div className="relative space-y-8">
+                <div className="space-y-4">
+                  <h3 className="text-2xl lg:text-3xl text-white font-geist tracking-tight font-light">
+                    Who I am
+                  </h3>
+                  <div className="w-16 h-0.5 bg-gradient-to-r from-white/60 to-transparent" />
+                </div>
+
+                <div className="space-y-8">
+                  <div className="rounded-2xl bg-white/10 border border-white/10 p-6 lg:p-8 text-gray-300 text-base lg:text-lg leading-relaxed hover:bg-white/[0.12] transition-colors duration-300">
+                    <p className="font-geist mb-6">
+                      I&apos;m <span className="text-white font-medium">{PROFILE.name}</span>, a
+                      Full-Stack Software Engineer at{" "}
+                      <span className="text-white">Olynex LLC</span> specializing in
+                      scalable SaaS platforms, multi-tenant ERP architectures, and
+                      high-conversion e-commerce systems.
+                    </p>
+                    <p className="font-geist mb-6">
+                      Backed by a <span className="text-white">B.Sc. in Mathematics</span>,
+                      I architect systems end to end—from{" "}
+                      <span className="text-white">Next.js 16, React 19 &amp; visual editors</span>{" "}
+                      to{" "}
+                      <span className="text-white">
+                        NestJS 11, Express 5, PostgreSQL/Prisma, MongoDB, Redis &amp; BullMQ
+                      </span>{" "}
+                      worker clusters.
+                    </p>
+                    <p className="font-geist">
+                      Beyond web apps, I engineer anti-fraud checkout shields, multi-courier
+                      dispatch engines, AI image-embedding search, and native{" "}
+                      <span className="text-white">Figma, Adobe, Canva &amp; Webflow plugins</span>{" "}
+                      that drive measurable business growth.
+                    </p>
+                  </div>
+
+                  <ul className="space-y-4 text-gray-300">
+                    <li className="flex items-start gap-4 group">
+                      <span className="inline-flex items-center justify-center w-10 h-10 bg-white/20 border-white/30 border rounded-xl shrink-0 group-hover:bg-white/25 transition-colors duration-300">
+                        <Code className="w-5 h-5 text-white" />
+                      </span>
+                      <div className="flex-1 pt-1">
+                        <span className="text-sm lg:text-base font-medium font-geist">
+                          End-to-end systems architect — monorepos, ledgers &amp; async queues
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-4 group">
+                      <span className="inline-flex items-center justify-center w-10 h-10 bg-white/20 border-white/30 border rounded-xl shrink-0 group-hover:bg-white/25 transition-colors duration-300">
+                        <ShieldCheck className="w-5 h-5 text-white" />
+                      </span>
+                      <div className="flex-1 pt-1">
+                        <span className="text-sm lg:text-base font-medium font-geist">
+                          Security &amp; conversion focused — anti-fraud shields, RBAC &amp; encrypted vaults
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-4 group">
+                      <span className="inline-flex items-center justify-center w-10 h-10 bg-white/20 border-white/30 border rounded-xl shrink-0 group-hover:bg-white/25 transition-colors duration-300">
+                        <Puzzle className="w-5 h-5 text-white" />
+                      </span>
+                      <div className="flex-1 pt-1">
+                        <span className="text-sm lg:text-base font-medium font-geist">
+                          Cross-platform builder — Figma, Adobe, Canva, Webflow &amp; npm ecosystems
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+
+                  <div className="flex justify-start pt-4">
+                    <Link
+                      href="#contact"
+                      className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm lg:text-base font-medium text-white hover:bg-white/15 hover:scale-105 transition-all duration-300 font-geist shadow-lg"
+                    >
+                      Let’s work together
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-white/10"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
