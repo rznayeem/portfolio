@@ -93,6 +93,7 @@ export const PROFILE = {
   github: "https://github.com/rznayeem",
   linkedin: "https://www.linkedin.com/in/zannatun-nayeem",
   portraitSrc: "/images/nayeem-portrait.png",
+  aboutPortraitSrc: "/images/nayeem-about.png",
   availability: "Available for Senior Full-Stack & Consulting Roles",
   heroStats: [
     { value: "10+", label: "Production Platforms Shipped" },

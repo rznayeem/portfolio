@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Mail,
@@ -210,12 +211,14 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 border-white/10 border-t mt-16 pt-8 items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="bg-white/10 border-white/20 border rounded-xl pt-2 pr-3 pb-2 pl-3">
-              <span className="block text-lg font-semibold tracking-tight font-geist">
-                {PROFILE.monogram}
-              </span>
-            </div>
+          <div className="flex items-center gap-4">
+            <Image
+              src="/images/nayeem-logo.png"
+              alt={`${PROFILE.name} — ${PROFILE.title}`}
+              width={633}
+              height={120}
+              className="h-7 w-auto object-contain"
+            />
             <span className="text-sm text-gray-500 font-geist">
               © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
             </span>
