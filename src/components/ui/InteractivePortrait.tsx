@@ -1,9 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import DitherVeil, { type DitherVeilProps } from "@/components/ui/DitherVeil";
+import type { DitherVeilProps } from "@/components/ui/DitherVeil";
 import { cn } from "@/lib/utils";
+
+const DitherVeil = dynamic(() => import("@/components/ui/DitherVeil"), {
+  ssr: false,
+});
 
 interface InteractivePortraitProps extends Partial<DitherVeilProps> {
   src: string;

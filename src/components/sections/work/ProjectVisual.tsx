@@ -13,7 +13,7 @@ import {
   ScanSearch,
   Send,
 } from "lucide-react";
-import type { ProjectItem } from "@/data/portfolio";
+import type { ProjectItem } from "@/types/portfolio";
 
 export function ProjectVisual({
   project,
@@ -24,7 +24,7 @@ export function ProjectVisual({
 }) {
   const glow = project.accentGlow || "rgba(34, 197, 94, 0.25)";
 
-  // 1. High-craft AI-generated dark 3D studio renders (Biznex ERP, MockupHive, Scale Ranker)
+  // 1. Dark 3D studio renders (Biznex ERP, MockupHive, Scale Ranker)
   if (project.visualMode === "studio-render" && project.screenshot) {
     return (
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
@@ -44,14 +44,13 @@ export function ProjectVisual({
   if (project.visualMode === "framed-screenshot" && project.screenshot) {
     return (
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-black flex items-center justify-center p-5 sm:p-7">
-        {/* Moody brand rim glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-56 w-80 rounded-full blur-[70px] opacity-80 transition-transform duration-700 group-hover:scale-110"
           style={{ background: glow }}
         />
 
-        {/* Blurred flanking dark glass cards echoing reference depth */}
+        {/* Blurred flanking dark glass cards echoing depth */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-8 top-8 h-44 w-44 rounded-2xl border border-white/[0.06] bg-zinc-950/80 backdrop-blur-md opacity-60 -rotate-6 blur-[1px]"
@@ -82,7 +81,6 @@ export function ProjectVisual({
               boxShadow: `0 25px 70px -15px rgba(0,0,0,0.95), 0 0 40px -10px ${glow}`,
             }}
           >
-            {/* Minimal dark browser top bezel */}
             <div className="flex items-center justify-between px-2.5 pb-1.5 pt-0.5">
               <div className="flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
@@ -95,7 +93,6 @@ export function ProjectVisual({
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
             </div>
 
-            {/* Live screenshot viewport */}
             <div className="relative w-full h-[calc(100%-18px)] overflow-hidden rounded-lg bg-zinc-900 ring-1 ring-white/10">
               <Image
                 src={project.screenshot}
@@ -104,12 +101,10 @@ export function ProjectVisual({
                 sizes="(max-width: 768px) 90vw, 45vw"
                 className="object-cover object-top brightness-95 contrast-[1.03] transition-transform duration-700 group-hover:scale-[1.02]"
               />
-              {/* Glossy diagonal glass sheen */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.12]"
               />
-              {/* Edge vignette to blend light sites cleanly into pitch black */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 shadow-[inset_0_0_24px_rgba(0,0,0,0.55)]"
@@ -118,7 +113,6 @@ export function ProjectVisual({
           </div>
         </div>
 
-        {/* Bottom fade for frosted card bar */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
       </div>
     );
@@ -133,12 +127,10 @@ export function ProjectVisual({
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-56 w-72 rounded-full bg-emerald-500/25 blur-[75px]"
         />
 
-        {/* Tilted isometric floating dark-glass UI layers (matches top-right reference panel) */}
         <div
           className={`relative w-[90%] h-[82%] ${compact ? "-translate-y-3" : ""} [perspective:1100px] flex items-center justify-center`}
         >
           <div className="relative w-full h-full flex items-center justify-center transition-transform duration-700 [transform:rotateX(16deg)_rotateY(-18deg)_rotateZ(4deg)] group-hover:[transform:rotateX(8deg)_rotateY(-10deg)_rotateZ(2deg)_scale(1.03)]">
-            {/* Back tilted layer */}
             <div className="absolute -left-2 -top-2 w-[78%] h-[78%] rounded-2xl border border-white/10 bg-zinc-950/90 p-3.5 shadow-2xl backdrop-blur-md">
               <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 mb-2">
                 <span>BULLMQ WORKER CLUSTER</span>
@@ -154,7 +146,6 @@ export function ProjectVisual({
               </div>
             </div>
 
-            {/* Foreground floating glass campaign card */}
             <div className="relative translate-x-6 translate-y-4 w-[82%] rounded-2xl border border-emerald-400/25 bg-[#080d0b]/95 p-4 shadow-[0_30px_70px_rgba(0,0,0,0.95),0_0_40px_rgba(34,197,94,0.2)] backdrop-blur-xl">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2 text-xs font-mono text-white">
@@ -199,7 +190,6 @@ export function ProjectVisual({
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-72 rounded-full bg-amber-500/20 blur-[75px]"
         />
 
-        {/* Tilted obsidian tablet echoing bottom-right reference card */}
         <div
           className={`relative w-[84%] h-[82%] ${compact ? "-translate-y-4" : ""} [perspective:1100px]`}
         >
@@ -214,7 +204,6 @@ export function ProjectVisual({
               </span>
             </div>
 
-            {/* 3x2 geometric CNC vector pattern thumbnails */}
             <div className="grid grid-cols-3 gap-2 my-2 flex-1">
               {[0, 1, 2, 3, 4, 5].map((idx) => (
                 <div
@@ -259,7 +248,6 @@ export function ProjectVisual({
     );
   }
 
-  // Default studio-3d-ui: Olynex Enterprise PMS (centered dark Studio Display + flanking panels)
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden bg-black flex items-center justify-center p-5 sm:p-7">
       <div
@@ -267,7 +255,6 @@ export function ProjectVisual({
         className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-56 w-80 rounded-full bg-teal-500/20 blur-[75px]"
       />
 
-      {/* Blurred flanking panels */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-6 top-8 h-44 w-36 rounded-2xl border border-white/[0.07] bg-zinc-950/90 p-3 opacity-70 -rotate-3 blur-[0.5px]"
@@ -298,7 +285,6 @@ export function ProjectVisual({
         </div>
       </div>
 
-      {/* Main Studio Display frame */}
       <div
         className={`relative w-[82%] h-[82%] ${compact ? "-translate-y-4" : ""} rounded-xl border border-white/15 bg-[#080b0d] p-4 shadow-[0_30px_80px_rgba(0,0,0,0.95)] transition-transform duration-700 group-hover:scale-[1.03] flex flex-col justify-between`}
       >

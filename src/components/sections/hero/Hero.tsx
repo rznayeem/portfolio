@@ -1,150 +1,25 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import Script from "next/script";
-import { Calendar, Github } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { ShinyButton } from "@/components/ui/ShinyButton";
 import { InteractivePortrait } from "@/components/ui/InteractivePortrait";
-import { PROFILE } from "@/data/portfolio";
-
-declare global {
-  interface Window {
-    UnicornStudio?: {
-      init: () => void;
-    };
-  }
-}
+import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { HeroAmbient } from "@/components/sections/hero/HeroAmbient";
+import { PROFILE } from "@/data";
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const spotlightRef = useRef<HTMLDivElement>(null);
-
-  // Ensure UnicornStudio 3D wave initializes reliably on initial load, route navigation, and Fast Refresh
-  useEffect(() => {
-    const initUnicorn = () => {
-      if (typeof window !== "undefined" && window.UnicornStudio) {
-        try {
-          window.UnicornStudio.init();
-        } catch {
-          // Ignore duplicate initialization warnings
-        }
-      }
-    };
-
-    initUnicorn();
-    const timer = window.setTimeout(initUnicorn, 400);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  // Smooth, subtle interactive radial spotlight that keeps the native pointer crisp & usable
-  useEffect(() => {
-    const section = sectionRef.current;
-    const spotlight = spotlightRef.current;
-    if (!section || !spotlight) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let active = false;
-    let rafId = 0;
-
-    const animate = () => {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-      spotlight.style.transform = `translate3d(${currentX - 240}px, ${currentY - 240}px, 0)`;
-      if (active || Math.abs(targetX - currentX) > 0.5 || Math.abs(targetY - currentY) > 0.5) {
-        rafId = requestAnimationFrame(animate);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const handleMove = (e: MouseEvent) => {
-      const rect = section.getBoundingClientRect();
-      targetX = e.clientX - rect.left;
-      targetY = e.clientY - rect.top;
-      if (!active) {
-        active = true;
-        currentX = targetX;
-        currentY = targetY;
-        spotlight.style.opacity = "1";
-      }
-      if (!rafId) rafId = requestAnimationFrame(animate);
-    };
-
-    const handleLeave = () => {
-      active = false;
-      spotlight.style.opacity = "0";
-    };
-
-    section.addEventListener("mousemove", handleMove, { passive: true });
-    section.addEventListener("mouseleave", handleLeave);
-
-    return () => {
-      section.removeEventListener("mousemove", handleMove);
-      section.removeEventListener("mouseleave", handleLeave);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   const headlineChars = PROFILE.name.split("");
 
   return (
     <section
-      ref={sectionRef}
       id="heroSection"
       className="relative lg:pt-40 lg:pb-28 overflow-hidden pt-32 pb-20"
     >
-      {/* Original Animated Gradient Orbs Background */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-80 w-80 rounded-full bg-blue-600/30 blur-3xl opacity-80 animate-hero-orbit" />
-        <div
-          className="absolute top-1/2 -right-32 h-96 w-96 rounded-full bg-purple-600/25 blur-3xl opacity-60 animate-hero-orbit"
-          style={{ animationDelay: "3s" }}
-        />
-        <div
-          className="absolute bottom-0 left-1/2 h-72 w-72 rounded-full bg-indigo-600/30 blur-3xl opacity-60 animate-hero-orbit"
-          style={{ animationDelay: "6s" }}
-        />
-      </div>
-
-      {/* Original UnicornStudio interactive WebGL 3D wave background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-75"
-      >
-        <div
-          data-us-project="p7Ff6pfTrb5Gs59C7nLC"
-          className="absolute w-full h-full left-0 top-0"
-        />
-      </div>
-      <Script
-        src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js"
-        strategy="afterInteractive"
-        onLoad={() => {
-          if (window.UnicornStudio) {
-            window.UnicornStudio.init();
-          }
-        }}
-      />
-
-      {/* Refined ambient pointer spotlight (replaces distracting cursor:none invert circle) */}
-      <div
-        ref={spotlightRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-[1] h-[480px] w-[480px] rounded-full opacity-0 transition-opacity duration-500 will-change-transform hidden md:block"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(34, 197, 94, 0.14) 0%, rgba(99, 102, 241, 0.08) 38%, transparent 70%)",
-          filter: "blur(24px)",
-        }}
-      />
+      <HeroAmbient />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <div className="text-center">
-          {/* Real Portrait Avatar styled cleanly into the original circular frame */}
+          {/* Interactive 3D WebGL DitherVeil Avatar */}
           <div
             className="mb-8 flex justify-center opacity-0 animate-scale-in"
             style={{ animationDelay: "0.25s" }}
@@ -168,7 +43,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Smooth React-native staggered headline reveal (React 19 StrictMode safe) */}
+          {/* Staggered Headline Reveal */}
           <div className="opacity-0 animate-fade-in" style={{ animationDelay: "0.35s" }}>
             <h1 className="lg:text-7xl xl:text-8xl text-4xl sm:text-5xl font-bold text-white tracking-tight font-geist leading-[1.08]">
               {headlineChars.map((char, index) => (
@@ -221,12 +96,12 @@ export function Hero() {
               rel="noopener noreferrer"
               className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/5 backdrop-blur text-gray-200 hover:text-white px-7 text-sm font-medium hover:bg-white/10 transition-all duration-300 hover:-translate-y-0.5 font-geist whitespace-nowrap"
             >
-              <Github className="w-4 h-4" />
+              <GitHubIcon className="w-4 h-4" />
               GitHub
             </a>
           </div>
 
-          {/* Real Impact Metrics Row (original minimal style) */}
+          {/* Real Impact Metrics Row */}
           <div
             className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-3xl mx-auto opacity-0 animate-fade-in"
             style={{ animationDelay: "1.15s" }}

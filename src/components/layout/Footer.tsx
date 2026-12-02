@@ -1,38 +1,18 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Mail,
-  MessageCircle,
-  Github,
-  Linkedin,
-  Phone,
-  ArrowUp,
-  Copy,
-  Check,
-} from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { Mail, MessageCircle, Phone } from "lucide-react";
+import { PROFILE } from "@/data";
+import { SITE_CONFIG } from "@/config/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { GlassCard } from "@/components/ui/GlassCard";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import {
+  CopyEmailButton,
+  ScrollToTopButton,
+} from "@/components/layout/FooterInteractive";
 
 export function Footer() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <footer id="contact" className="relative border-white/10 border-t pt-24 pb-24">
       <div className="max-w-7xl lg:px-8 mx-auto pr-6 pl-6">
@@ -64,24 +44,7 @@ export function Footer() {
                   <MessageCircle className="w-5 h-5 text-emerald-400" />
                   WhatsApp
                 </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur text-gray-200 px-5 py-4 text-sm font-medium hover:bg-white/10 hover:text-white transition-all duration-300 font-geist cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4 text-emerald-400" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyEmailButton email={PROFILE.email} />
               </div>
 
               <div className="flex items-center gap-4">
@@ -92,7 +55,7 @@ export function Footer() {
                   aria-label="GitHub"
                   className="rounded-2xl bg-white/10 border border-white/20 p-3 text-white hover:bg-white/15 transition-colors"
                 >
-                  <Github className="w-5 h-5" />
+                  <GitHubIcon className="w-5 h-5" />
                 </a>
                 <a
                   href={PROFILE.linkedin}
@@ -101,7 +64,7 @@ export function Footer() {
                   aria-label="LinkedIn"
                   className="rounded-2xl bg-white/10 border border-white/20 p-3 text-white hover:bg-white/15 transition-colors"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <LinkedInIcon className="w-5 h-5" />
                 </a>
                 <a
                   href={PROFILE.phoneHref}
@@ -122,83 +85,44 @@ export function Footer() {
           </Reveal>
 
           <Reveal delayMs={120}>
-            <div className="rounded-3xl bg-gradient-to-b from-white/10 to-white/5 border border-white/10 p-8">
+            <GlassCard className="p-8">
               <h3 className="text-2xl text-white mb-6 font-geist tracking-tight font-light">
                 Quick Links
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-3">
-                  <Link href="#work" className="block text-gray-300 hover:text-white transition-colors font-geist">
-                    Projects
-                  </Link>
-                  <Link href="#stack" className="block text-gray-300 hover:text-white transition-colors font-geist">
-                    Tech Stack
-                  </Link>
-                  <Link href="#experience" className="block text-gray-300 hover:text-white transition-colors font-geist">
-                    Experience
-                  </Link>
-                  <Link href="#about" className="block text-gray-300 hover:text-white transition-colors font-geist">
-                    About
-                  </Link>
-                  <Link href="#process" className="block text-gray-300 hover:text-white transition-colors font-geist">
-                    Process
-                  </Link>
+                  {SITE_CONFIG.footerQuickLinks.sections.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block text-gray-300 hover:text-white transition-colors font-geist"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
                 <div className="space-y-3">
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-300 hover:text-white transition-colors font-geist"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href={PROFILE.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-300 hover:text-white transition-colors font-geist"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href="https://khamariagro.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-300 hover:text-white transition-colors font-geist"
-                  >
-                    Khamari Agro
-                  </a>
-                  <a
-                    href="https://axvorobd.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-300 hover:text-white transition-colors font-geist"
-                  >
-                    Axvoro BD
-                  </a>
-                  <a
-                    href="https://scaleranker.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-300 hover:text-white transition-colors font-geist"
-                  >
-                    Scale Ranker
-                  </a>
-                  <a
-                    href="https://olynex.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-300 hover:text-white transition-colors font-geist"
-                  >
-                    Olynex
-                  </a>
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="block text-gray-300 hover:text-white transition-colors font-geist"
-                  >
-                    Email
-                  </a>
+                  {SITE_CONFIG.footerQuickLinks.external.map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-300 hover:text-white transition-colors font-geist"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        className="block text-gray-300 hover:text-white transition-colors font-geist"
+                      >
+                        {item.label}
+                      </a>
+                    )
+                  )}
                 </div>
               </div>
 
@@ -206,21 +130,21 @@ export function Footer() {
                 <span>{PROFILE.location}</span>
                 <span>{PROFILE.phone}</span>
               </div>
-            </div>
+            </GlassCard>
           </Reveal>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 border-white/10 border-t mt-16 pt-8 items-center justify-between">
           <div className="flex items-center gap-4">
             <Image
-              src="/images/nayeem-logo.png"
+              src={PROFILE.logoSrc}
               alt={`${PROFILE.name} — ${PROFILE.title}`}
               width={633}
               height={120}
               className="h-7 w-auto object-contain"
             />
             <span className="text-sm text-gray-500 font-geist">
-              © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+              © {SITE_CONFIG.copyrightYear} {PROFILE.name}. All rights reserved.
             </span>
           </div>
           <div className="text-sm text-gray-500 font-geist">
@@ -229,18 +153,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Original circular frosted glass Go to top button */}
-      <div className="fixed bottom-8 right-8 z-40">
-        <button
-          id="goToTop"
-          type="button"
-          className="group relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white hover:bg-white/20 hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-white/10 cursor-pointer"
-          aria-label="Go to top"
-          onClick={scrollToTop}
-        >
-          <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-        </button>
-      </div>
+      <ScrollToTopButton />
     </footer>
   );
 }

@@ -479,7 +479,6 @@ const HalftoneReveal = ({
   style,
 }: HalftoneRevealProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
   const settings: Settings = {
     fit,
@@ -514,19 +513,33 @@ const HalftoneReveal = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl2', {
+    if (!container) return undefined;
+
+    const canvas = document.createElement('canvas');
+    canvas.className =
+      'absolute inset-0 block h-full w-full transition-opacity duration-200';
+    canvas.style.opacity = '0';
+    canvas.setAttribute('aria-hidden', 'true');
+
+    const gl = canvas.getContext('webgl2', {
       alpha: false,
       antialias: false,
       depth: false,
       stencil: false,
       preserveDrawingBuffer: false,
     });
-    if (!container || !canvas || !gl) return undefined;
+    if (!gl || gl.isContextLost()) return undefined;
 
     const maskProgram = link(gl, MASK);
     const viewProgram = link(gl, VIEW);
-    if (!maskProgram || !viewProgram) return undefined;
+    if (!maskProgram || !viewProgram) {
+      if (maskProgram) gl.deleteProgram(maskProgram);
+      if (viewProgram) gl.deleteProgram(viewProgram);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return undefined;
+    }
+
+    container.appendChild(canvas);
     const maskUniforms = locate(gl, maskProgram, [
       'uPrevious',
       'uTexture',
@@ -676,6 +689,7 @@ const HalftoneReveal = ({
     let last = 0;
     let visible = true;
     let alive = true;
+    let revealed = false;
 
     const toRgb = (value: string): number[] => {
       const cached = colorCache.get(value);
@@ -819,6 +833,10 @@ const HalftoneReveal = ({
       gl.bindVertexArray(vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);
+      if (!revealed && image) {
+        revealed = true;
+        canvas.style.opacity = '1';
+      }
       return intro;
     };
 
@@ -828,7 +846,7 @@ const HalftoneReveal = ({
         resizePending = false;
         applyResize();
       }
-      if (!alive || !visible || document.hidden) return;
+      if (!alive || !visible || document.hidden || gl.isContextLost()) return;
       const s = settingsRef.current;
       const dt = last
         ? Math.min(0.05, Math.max(0, (now - last) / 1000))
@@ -903,7 +921,7 @@ const HalftoneReveal = ({
     image.crossOrigin = 'anonymous';
     image.decoding = 'async';
     image.onload = () => {
-      if (!alive) return;
+      if (!alive || gl.isContextLost()) return;
       gl.bindTexture(gl.TEXTURE_2D, imageTexture);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       gl.texImage2D(
@@ -971,7 +989,15 @@ const HalftoneReveal = ({
       last = 0;
       wake();
     };
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      alive = false;
+      cancelAnimationFrame(raf);
+      canvas.style.opacity = '0';
+      canvas.remove();
+    };
 
+    canvas.addEventListener('webglcontextlost', onContextLost);
     container.addEventListener('pointermove', onMove, { passive: true });
     container.addEventListener('pointerenter', onMove, { passive: true });
     container.addEventListener('pointerdown', onDown, { passive: true });
@@ -991,10 +1017,8 @@ const HalftoneReveal = ({
     resize();
 
     wakeRef.current = () => {
-      if (!raf && alive && visible) {
-        drawView(settingsRef.current, performance.now());
-        wake();
-      }
+      if (!alive || !visible || gl.isContextLost()) return;
+      wake();
     };
 
     return () => {
@@ -1004,18 +1028,22 @@ const HalftoneReveal = ({
       image.onload = null;
       resizeObserver.disconnect();
       intersection.disconnect();
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       container.removeEventListener('pointermove', onMove);
       container.removeEventListener('pointerenter', onMove);
       container.removeEventListener('pointerdown', onDown);
       container.removeEventListener('pointerleave', onLeave);
       container.removeEventListener('pointercancel', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);
-      masks.forEach(destroyMask);
-      gl.deleteTexture(imageTexture);
-      gl.deleteBuffer(buffer);
-      gl.deleteVertexArray(vao);
-      gl.deleteProgram(maskProgram);
-      gl.deleteProgram(viewProgram);
+      if (!gl.isContextLost()) {
+        masks.forEach(destroyMask);
+        gl.deleteTexture(imageTexture);
+        gl.deleteBuffer(buffer);
+        gl.deleteVertexArray(vao);
+        gl.deleteProgram(maskProgram);
+        gl.deleteProgram(viewProgram);
+      }
+      canvas.remove();
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [src]);
@@ -1027,13 +1055,7 @@ const HalftoneReveal = ({
         .filter(Boolean)
         .join(' ')}
       style={style}
-    >
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 block h-full w-full"
-        aria-hidden="true"
-      />
-    </div>
+    />
   );
 };
 

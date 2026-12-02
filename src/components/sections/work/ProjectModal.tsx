@@ -4,14 +4,14 @@ import React, { useEffect } from "react";
 import {
   X,
   ExternalLink,
-  Github,
   CheckCircle2,
   Cpu,
   AlertCircle,
   Lock,
 } from "lucide-react";
-import type { ProjectItem } from "@/data/portfolio";
-import { ProjectVisual } from "@/components/ui/ProjectVisual";
+import type { ProjectItem } from "@/types/portfolio";
+import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { ProjectVisual } from "@/components/sections/work/ProjectVisual";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -46,7 +46,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[2rem] border border-white/15 bg-zinc-950/95 backdrop-blur-2xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Sticky header */}
         <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-white/10 bg-zinc-950/90 backdrop-blur-xl px-6 py-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs text-emerald-400 font-geist">
@@ -71,16 +70,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </button>
         </div>
 
-        {/* Visual preview */}
         <div className="px-6 pt-6">
           <div className="overflow-hidden rounded-2xl border border-white/10">
             <ProjectVisual project={project} />
           </div>
         </div>
 
-        {/* Body */}
         <div className="p-6 space-y-6">
-          {/* Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {project.metrics.map((metric) => (
               <div
@@ -97,7 +93,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             ))}
           </div>
 
-          {/* Challenge & Architecture */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
               <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-gray-300 mb-2 font-geist">
@@ -119,7 +114,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Key Engineering Highlights */}
           <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
             <h4 className="text-xs uppercase tracking-wider text-gray-400 mb-3.5 font-geist">
               Key Production Features &amp; Engineering Decisions
@@ -137,7 +131,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </ul>
           </div>
 
-          {/* Tech Stack */}
           <div>
             <h4 className="text-xs uppercase tracking-wider text-gray-400 mb-3 font-geist">
               Tech Stack
@@ -154,7 +147,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Footer actions */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
             <div className="text-xs text-gray-400 flex items-center gap-2 font-geist">
               {project.statusNote ? (
@@ -175,7 +167,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 hover:bg-white/15 px-5 py-2.5 text-xs sm:text-sm font-medium text-white transition-colors font-geist"
                 >
-                  <Github className="w-4 h-4" />
+                  <GitHubIcon className="w-4 h-4" />
                   View GitHub
                 </a>
               )}

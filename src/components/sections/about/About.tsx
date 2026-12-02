@@ -1,83 +1,34 @@
-"use client";
-
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Code, ShieldCheck, Puzzle } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/data";
 import { Reveal } from "@/components/ui/Reveal";
-import HalftoneReveal from "@/components/ui/HalftoneReveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GlassCard } from "@/components/ui/GlassCard";
+import { AboutPortrait } from "@/components/sections/about/AboutPortrait";
 
 export function About() {
   return (
     <section id="about" className="pt-24 pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal>
-          <div className="relative mb-16 text-center">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-2 h-12 w-[26rem] sm:w-[35rem] rounded-full bg-gradient-to-r from-white/5 via-white/25 to-white/5 blur-2xl"
-            />
-            <h2 className="relative text-4xl lg:text-5xl text-white font-geist tracking-tight font-light">
-              About <span className="text-white/80 font-geist tracking-tight font-light">Me</span>
-            </h2>
-          </div>
+          <SectionHeading title="About" accentText="Me" className="mb-16" />
         </Reveal>
 
         <Reveal delayMs={80}>
-          <div className="relative lg:p-12 bg-black/40 border-white/10 border rounded-[2rem] p-8 backdrop-blur-xl shadow-2xl">
+          <GlassCard variant="elevated" className="lg:p-12 p-8">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-b from-white/10 to-transparent"
             />
 
             <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-              {/* Left: Original Showcase Frame upgraded with Real Portrait + Real Highlight Cards */}
               <div className="relative space-y-6">
-                <div className="rounded-3xl group p-3 transition-all duration-500 hover:bg-zinc-800/60 hover:shadow-xl bg-zinc-900/80 border-zinc-800 border shadow-2xl">
-                  <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/10 h-[27rem] sm:h-[31rem] lg:h-[34rem] bg-[#100e16] cursor-crosshair">
-                    {/* Instant SSR / non-WebGL2 fallback */}
-                    <Image
-                      src={PROFILE.aboutPortraitSrc}
-                      alt={PROFILE.name}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 540px"
-                      className="object-contain object-bottom pointer-events-none"
-                    />
-                    {/* WebGL2 Halftone Reveal Layer */}
-                    <HalftoneReveal
-                      src={PROFILE.aboutPortraitSrc}
-                      mode="mono"
-                      shape="dot"
-                      cellSize={6}
-                      angle={45}
-                      inkColor="#f4f1ea"
-                      paperColor="#100e16"
-                      accentColor="#ff4f2a"
-                      revealRadius={160}
-                      dotScale={1}
-                      contrast={1.15}
-                      brightness={0}
-                      invert={false}
-                      roughness={0}
-                      misregistration={0}
-                      fit="contain"
-                      alignY={1}
-                      softness={0.6}
-                      linger={1.2}
-                      reverse={false}
-                      wander={false}
-                      clickBurst
-                      intro
-                      className="relative z-10 h-full w-full"
-                    />
-                    <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full border border-white/15 bg-black/60 backdrop-blur-md px-3 py-1 text-[11px] font-geist text-gray-200">
-                      Hover to reveal · Click for burst
-                    </div>
-                  </div>
-                </div>
+                <AboutPortrait
+                  src={PROFILE.aboutPortraitSrc}
+                  alt={PROFILE.name}
+                />
 
-                {/* Replaces the 2 generic stock thumbnails with clean glass credential cards */}
                 <div className="grid grid-cols-2 gap-6">
                   <div className="rounded-2xl bg-white/5 border border-white/10 p-5 shadow-lg hover:bg-white/10 transition-all duration-300">
                     <div className="text-xs text-emerald-400 uppercase tracking-wider font-geist">
@@ -104,7 +55,6 @@ export function About() {
                 </div>
               </div>
 
-              {/* Right: Original "Who I am" Editorial Card */}
               <div className="relative space-y-8">
                 <div className="space-y-4">
                   <h3 className="text-2xl lg:text-3xl text-white font-geist tracking-tight font-light">
@@ -189,7 +139,7 @@ export function About() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-white/10"
             />
-          </div>
+          </GlassCard>
         </Reveal>
       </div>
     </section>

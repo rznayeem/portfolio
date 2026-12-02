@@ -1,0 +1,27 @@
+export const PROFILE = {
+  name: "MD. Zannatun Nayeem",
+  shortName: "Nayeem",
+  monogram: "ZN",
+  title: "Full-Stack Software Engineer",
+  headlineTag: "SaaS · Multi-Tenant ERP · E-Commerce · Design Plugins",
+  tagline:
+    "Engineering production-grade multi-tenant ERPs, conversion-focused e-commerce ecosystems, ultra-optimized Next.js platforms, AI search, and cross-platform creative plugins.",
+  location: "Bogura, Bangladesh",
+  timezone: "UTC+6 · Open to Global Remote",
+  phone: "+880 1618-781484",
+  phoneHref: "tel:+8801618781484",
+  whatsappHref: "https://wa.me/8801618781484",
+  email: "zannatun.nayeem11@gmail.com",
+  github: "https://github.com/rznayeem",
+  linkedin: "https://www.linkedin.com/in/zannatun-nayeem",
+  portraitSrc: "/images/nayeem-portrait.png",
+  aboutPortraitSrc: "/images/nayeem-about.png",
+  logoSrc: "/images/nayeem-logo.png",
+  availability: "Available for Senior Full-Stack & Consulting Roles",
+  heroStats: [
+    { value: "10+", label: "Production Platforms Shipped" },
+    { value: "7×", label: "Ops Workload Reduction" },
+    { value: "+25%", label: "Plugin Conversion Lift" },
+    { value: "6", label: "Plugin & SDK Ecosystems" },
+  ],
+} as const;
