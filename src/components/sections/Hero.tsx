@@ -199,15 +199,18 @@ export function Hero() {
           </div>
 
           <div
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-slide-up"
+            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 opacity-0 animate-slide-up"
             style={{ animationDelay: "0.95s" }}
           >
-            <Link href="#work" className="inline-flex">
-              <ShinyButton text="View featured projects" className="group" />
+            <Link href="#work" className="inline-flex w-full sm:w-auto">
+              <ShinyButton
+                text="View featured projects"
+                className="group h-12 w-full sm:w-auto px-7 py-0 text-sm font-medium justify-center whitespace-nowrap"
+              />
             </Link>
             <Link
               href="#contact"
-              className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 backdrop-blur text-white px-7 py-3.5 text-sm sm:text-base font-medium hover:bg-white/15 transition-all duration-300 hover:scale-105 font-geist"
+              className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur text-white px-7 text-sm font-medium hover:bg-white/15 transition-all duration-300 hover:-translate-y-0.5 font-geist whitespace-nowrap"
             >
               <Calendar className="w-4 h-4" />
               Let’s talk
@@ -216,7 +219,7 @@ export function Hero() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 backdrop-blur text-gray-200 hover:text-white px-6 py-3.5 text-sm sm:text-base font-medium hover:bg-white/10 transition-all duration-300 font-geist"
+              className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/5 backdrop-blur text-gray-200 hover:text-white px-7 text-sm font-medium hover:bg-white/10 transition-all duration-300 hover:-translate-y-0.5 font-geist whitespace-nowrap"
             >
               <Github className="w-4 h-4" />
               GitHub

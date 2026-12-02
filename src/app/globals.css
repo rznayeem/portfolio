@@ -101,121 +101,123 @@ body {
 @property --gradient-percent { syntax: "<percentage>"; initial-value: 20%; inherits: false; }
 @property --gradient-shine { syntax: "<color>"; initial-value: #22c55e; inherits: false; }
 
-.shiny-cta {
-  --gradient-angle: 0deg;
-  --gradient-angle-offset: 0deg;
-  --gradient-percent: 20%;
-  --gradient-shine: #22c55e;
-  --shadow-size: 0.125rem;
-  position: relative;
-  overflow: hidden;
-  border-radius: 9999px;
-  padding: 0.75rem 1.75rem;
-  font-size: 0.875rem;
-  line-height: 1.2;
-  font-weight: 500;
-  color: #ffffff;
-  background:
-    linear-gradient(#020617, #020617) padding-box,
-    conic-gradient(
-      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-      transparent 0%,
-      #22c55e 5%,
-      var(--gradient-shine) 15%,
-      #22c55e 30%,
-      transparent 40%,
-      transparent 100%
-    ) border-box;
-  border: 0.125rem solid transparent;
-  box-shadow: inset 0 0 0 0.0625rem #1e293b;
-  outline: none;
-  transition:
-    --gradient-angle-offset 800ms cubic-bezier(0.25, 1, 0.5, 1),
-    --gradient-percent 800ms cubic-bezier(0.25, 1, 0.5, 1),
-    --gradient-shine 800ms cubic-bezier(0.25, 1, 0.5, 1),
-    box-shadow 0.3s,
-    transform 0.2s;
-  cursor: pointer;
-  isolation: isolate;
-  outline-offset: 0.25rem;
-  font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
-  z-index: 0;
-  animation: border-spin 2.5s linear infinite;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+@layer components {
+  .shiny-cta {
+    --gradient-angle: 0deg;
+    --gradient-angle-offset: 0deg;
+    --gradient-percent: 20%;
+    --gradient-shine: #22c55e;
+    --shadow-size: 0.125rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.75rem 1.75rem;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    font-weight: 500;
+    color: #ffffff;
+    background:
+      linear-gradient(#020617, #020617) padding-box,
+      conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent 0%,
+        #22c55e 5%,
+        var(--gradient-shine) 15%,
+        #22c55e 30%,
+        transparent 40%,
+        transparent 100%
+      ) border-box;
+    border: 0.125rem solid transparent;
+    box-shadow: inset 0 0 0 0.0625rem #1e293b;
+    outline: none;
+    transition:
+      --gradient-angle-offset 800ms cubic-bezier(0.25, 1, 0.5, 1),
+      --gradient-percent 800ms cubic-bezier(0.25, 1, 0.5, 1),
+      --gradient-shine 800ms cubic-bezier(0.25, 1, 0.5, 1),
+      box-shadow 0.3s,
+      transform 0.2s;
+    cursor: pointer;
+    isolation: isolate;
+    outline-offset: 0.25rem;
+    font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
+    z-index: 0;
+    animation: border-spin 2.5s linear infinite;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .shiny-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 0 0 0.0625rem #1e293b, 0 10px 30px -10px rgba(34, 197, 94, 0.45);
+  }
+  .shiny-cta:active { transform: translateY(0.0625rem) scale(0.99); }
+  .shiny-cta::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    --size: calc(100% - 0.375rem);
+    --position: 0.125rem;
+    --space: 0.25rem;
+    width: var(--size);
+    height: var(--size);
+    background: radial-gradient(circle at var(--position) var(--position), white 0.03125rem, transparent 0) padding-box;
+    background-size: var(--space) var(--space);
+    background-repeat: space;
+    mask-image: conic-gradient(
+      from calc(var(--gradient-angle) + 45deg),
+      black,
+      transparent 10% 90%,
+      black
+    );
+    border-radius: inherit;
+    opacity: 0.35;
+  }
+  .shiny-cta::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(-50deg, transparent, #22c55e, transparent);
+    mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+    opacity: 0.6;
+    animation: shimmer 4s linear infinite;
+  }
+  .shiny-cta span {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .shiny-cta span::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    --size: calc(100% + 0.75rem);
+    width: var(--size);
+    height: var(--size);
+    box-shadow: inset 0 -0.5rem 2rem 0.25rem #22c55e;
+    opacity: 0;
+    border-radius: inherit;
+    transition: opacity 800ms cubic-bezier(0.25, 1, 0.5, 1);
+    animation: breathe 4.5s linear infinite;
+  }
+  .shiny-cta:hover span::before { opacity: 0.55; }
 }
 @keyframes border-spin { to { --gradient-angle: 360deg; } }
-.shiny-cta:hover {
-  transform: translateY(-1px);
-  box-shadow: inset 0 0 0 0.0625rem #1e293b, 0 10px 30px -10px rgba(34, 197, 94, 0.45);
-}
-.shiny-cta:active { transform: translateY(0.0625rem) scale(0.99); }
-.shiny-cta::before {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-  --size: calc(100% - 0.375rem);
-  --position: 0.125rem;
-  --space: 0.25rem;
-  width: var(--size);
-  height: var(--size);
-  background: radial-gradient(circle at var(--position) var(--position), white 0.03125rem, transparent 0) padding-box;
-  background-size: var(--space) var(--space);
-  background-repeat: space;
-  mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    black,
-    transparent 10% 90%,
-    black
-  );
-  border-radius: inherit;
-  opacity: 0.35;
-}
-.shiny-cta::after {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1;
-  width: 100%;
-  aspect-ratio: 1;
-  background: linear-gradient(-50deg, transparent, #22c55e, transparent);
-  mask-image: radial-gradient(circle at bottom, transparent 40%, black);
-  opacity: 0.6;
-  animation: shimmer 4s linear infinite;
-}
-.shiny-cta span {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.shiny-cta span::before {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: -1;
-  --size: calc(100% + 0.75rem);
-  width: var(--size);
-  height: var(--size);
-  box-shadow: inset 0 -0.5rem 2rem 0.25rem #22c55e;
-  opacity: 0;
-  border-radius: inherit;
-  transition: opacity 800ms cubic-bezier(0.25, 1, 0.5, 1);
-  animation: breathe 4.5s linear infinite;
-}
-.shiny-cta:hover span::before { opacity: 0.55; }
 @keyframes shimmer {
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
